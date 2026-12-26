@@ -112,3 +112,4 @@ body.still *,body.still *:before{animation:none!important;transition:none!import
 .hero{min-height:340px}.hero .scene{-webkit-mask:linear-gradient(90deg,#0000,#000 16%);mask:linear-gradient(90deg,#0000,#000 16%)}
 summary:before{content:"+";flex:none;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;background:var(--soft);font-weight:900;line-height:1}details[open]>summary:before{content:"\2212"}
 @media(max-width:560px){.hero{min-height:440px}.hero .scene{-webkit-mask:none;mask:none}}
+.solo #side,.solo #top{display:none}
