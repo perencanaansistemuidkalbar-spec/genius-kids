@@ -1,0 +1,13 @@
+/* Uji versi GitHub Pages: tanpa claude, di subfolder /genius-kids/. Membuat ikon bila diberi argumen "ikon". */
+const { chromium } = require("playwright"), http = require("http"), fs = require("fs"), path = require("path"), root = path.join(__dirname, "..");
+const srv = http.createServer((q, r) => { const u = q.url.split("?")[0].replace(/^\/genius-kids\//, ""); fs.readFile(path.join(root, u || "index.html"), (x, d) => { r.writeHead(x ? 404 : 200, { "content-type": { ".js": "text/javascript", ".css": "text/css", ".png": "image/png", ".webmanifest": "application/manifest+json" }[path.extname(u)] || "text/html" }); r.end(d); }); }).listen(8124);
+(async () => {
+  const b = await chromium.launch(), cx = await b.newContext({ viewport: { width: 390, height: 800 }, acceptDownloads: true }), p = await cx.newPage(), er = [], must = (v, n) => { if (!v) er.push(n); };
+  p.on("pageerror", x => er.push(x.message)); await cx.route(/^https:/, r => r.abort()); await p.goto("http://localhost:8124/genius-kids/"); await p.waitForSelector("#kf-name");
+  if (process.argv[2] === "ikon") { for (const [n, s] of [["icon-192", 192], ["icon-512", 512], ["apple-touch-icon", 180]]) { const q = await cx.newPage(); await q.setViewportSize({ width: s, height: s }); await q.setContent(`<body style="margin:0;background:#6554D9;height:${s}px;display:grid;place-items:center">${await p.evaluate(s => ava(0, s), Math.round(s * .66))}`); await q.screenshot({ path: `${root}/${n}.png` }); await q.close(); } }
+  must(!(await p.$("#ai1")), "izin AI tersembunyi"); await p.fill("#kf-name", "Rara"); await p.fill("#pin1", "1234"); await p.click("form .big"); await p.waitForSelector(".hero");
+  await p.evaluate(() => A.kuis("mt1a")); await p.evaluate(() => { const a = att(); a.qs.forEach((q, i) => { a.ans[i] = q.t === "isi" ? q.a[0] : q.t === "jodoh" ? Object.fromEntries(q.p) : q.a; }); selesai(a); }); await p.waitForSelector(".res.gold");
+  await p.evaluate(() => { ortuOpen = Date.now() + 1e6; A.go("ortu?t=atur"); }); must(!/claude|Genius Buddy/i.test(await p.innerText("#main")), "sisa teks claude"); const [d] = await Promise.all([p.waitForEvent("download"), p.click("[data-a=cadang]")]); must(/cadangan/.test(d.suggestedFilename()), "unduh");
+  await p.evaluate(() => navigator.serviceWorker.ready); await p.waitForTimeout(400); srv.closeAllConnections(); await new Promise(r => srv.close(r)); await p.goto("http://localhost:8124/genius-kids/"); await p.waitForSelector(".hero,#main h1"); must(await p.evaluate(() => statsOf(attsOf(kidId)).trofi === 1), "offline dan data tetap ada");
+  console.log(er.length ? er : "versi web lulus"); await b.close(); process.exit(er.length ? 1 : 0);
+})().catch(x => { console.error(x); process.exit(1); });

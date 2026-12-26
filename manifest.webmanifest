@@ -1,0 +1,15 @@
+{
+  "name": "Genius Kids",
+  "short_name": "Genius Kids",
+  "description": "Belajar seru untuk SD kelas 1 sampai 6",
+  "lang": "id",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F8FAFC",
+  "theme_color": "#6554D9",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
